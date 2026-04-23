@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ca2-app
+  namespace: production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ca2-app
+  template:
+    metadata:
+      labels:
+        app: ca2-app
+    spec:
+      containers:
+        - name: ca2-app
+          image: blaze/ca2-app:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://admin:supersecret123@db:5432/production"
+            - name: API_KEY
+              value: "sk-live-4f8a2b1c9d3e7f6a5b8c2d1e"
+            - name: NODE_ENV
+              value: "production"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ca2-app-service
+  namespace: production
+spec:
+  type: LoadBalancer
+  selector:
+    app: ca2-app
+  ports:
+    - port: 80
+      targetPort: 3000
