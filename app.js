@@ -13,3 +13,4 @@ app.listen(port, () => {
 });
 
 module.exports = app;
+// Health check endpoint for monitoring
